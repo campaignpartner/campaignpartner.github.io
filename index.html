@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대학내일 캠페인파트너팀 — Portfolio (시안)</title>
 <style>
   :root {
@@ -12,7 +13,7 @@
   :root[data-theme="dark"]  { --ground:#0c1215; --ink:#eef3f5; --muted:#79878d; --line:#212c31; --ph:#131b1f; --ph-line:#212c31; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+  html { scroll-behavior: smooth; }
   body { font-family: var(--font); background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.4; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; }
@@ -36,7 +37,7 @@
   }
   .hero-big span { position: absolute; font-weight: 800; line-height: 0.7; letter-spacing: -0.04em; color: var(--ground); }
   /* 큰 C·P·T — 중력 가속 낙하 + 바운스, 겹치지 않게 나란히, 회전하며 착지 */
-  .hero-big .cpt { font-size: 92vh; transform: rotate(var(--r)); animation: gdrop 1.35s backwards; }
+  .hero-big .cpt { font-size: min(92vh, 74vw); transform: rotate(var(--r)); animation: gdrop 1.35s backwards; }
   .hero-big .c1 { --r: -6deg; --rf: -32deg; left: -4vw;  bottom: 9vh;  animation-delay: .1s; }
   .hero-big .c2 { --r: 13deg; --rf: 26deg;  left: 33vw;  bottom: 22vh; animation-delay: .35s; animation-name: gdropP; }
   .hero-big .c3 { --r: -3deg; --rf: -22deg; right: -4vw; bottom: 0vh;  animation-delay: .6s; }
@@ -183,6 +184,10 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 760px) {
     .index-hero { min-height: 60vh; }
+    .hero-big .cpt { font-size: 56vw; }
+    .hero-big .c1 { bottom: 34vh; }
+    .hero-big .c2 { bottom: 42vh; }
+    .hero-big .c3 { bottom: 32vh; }
     .tabs { font-size: 15px; gap: 4px 14px; }
     .tabs .toimg { font-size: 13px; }
     .controls { flex-wrap: wrap; }
@@ -289,7 +294,7 @@
 
   const tabsEl = document.getElementById('tabs');
   function renderTabs() {
-    tabsEl.innerHTML = ['All', ...TYPES].map(k => `<span class="tab ${k===activeType?'active':''}" data-t="${k}">${k==='All'?'All Types':k}</span>`).join('') + `<a class="toimg" href="https://mail.google.com/mail/?view=cm&fs=1&to=cp@univ.me" target="_blank" rel="noopener">Email ↗</a>`;
+    tabsEl.innerHTML = ['All', ...TYPES].map(k => `<span class="tab ${k===activeType?'active':''}" data-t="${k}">${k==='All'?'All Types':k}</span>`).join('') + `<a class="toimg" href="https://mail.google.com/mail/?view=cm&fs=1&to=cp@univ.me" target="_blank" rel="noopener">cp@univ.me</a>`;
     tabsEl.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { activeType = t.dataset.t; renderTabs(); render(); }));
   }
   function filtered() {
@@ -395,6 +400,10 @@
 
   renderTabs();
   render();
+
+  /* 스크롤 스냅: 로드 직후 자동 스냅 방지 — 사용자가 스크롤을 시작하면 켜짐 */
+  const enableSnap = () => { document.documentElement.style.scrollSnapType = 'y proximity'; };
+  ['wheel','touchstart','keydown'].forEach(ev => addEventListener(ev, enableSnap, { once: true, passive: true }));
 
   /* ---- Supabase에서 실제 캠페인 불러오기 (없으면 위 샘플 유지) ---- */
   (async () => {
