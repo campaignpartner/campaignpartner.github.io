@@ -184,10 +184,21 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 760px) {
     .index-hero { min-height: 60vh; }
-    .hero-big .cpt { font-size: 56vw; }
-    .hero-big .c1 { bottom: 34vh; }
-    .hero-big .c2 { bottom: 42vh; }
-    .hero-big .c3 { bottom: 32vh; }
+    /* 모바일: C·P·T 세로 지그재그 스택 (그라데이션을 더 아래까지) */
+    .index-hero {
+      background: linear-gradient(180deg,
+        var(--accent) 0%,
+        color-mix(in srgb, var(--accent) 50%, var(--ground)) 52%,
+        var(--ground) 97%);
+    }
+    .hero-big {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 14%, #000 76%, transparent 97%);
+              mask-image: linear-gradient(to bottom, transparent 2%, #000 14%, #000 76%, transparent 97%);
+    }
+    .hero-big .cpt { font-size: min(38vh, 88vw); }
+    .hero-big .c1 { left: -5vw; bottom: 56vh; }
+    .hero-big .c2 { left: 30vw; bottom: 31vh; }
+    .hero-big .c3 { left: 6vw; right: auto; bottom: 7vh; }
     .tabs { font-size: 15px; gap: 4px 14px; }
     .tabs .toimg { font-size: 13px; }
     .controls { flex-wrap: wrap; }
